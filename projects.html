@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#d7d7d7">
+    <meta name="description" content="Projects and public repositories by Clarion.">
+    <title>Projects | clarions website</title>
+    <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+    <header class="masthead">
+        <nav class="primary-nav nav-wrap" aria-label="Main navigation">
+            <ul class="tab-list">
+                <li><a class="home-tab" href="index.html" aria-label="About">✿</a></li>
+                <li><a href="projects.html" aria-current="page">Projects</a></li>
+                <li><a href="links.html">Links</a></li>
+            </ul>
+        </nav>
+        <nav class="secondary-nav" aria-label="Quick links">
+            <div class="nav-wrap">
+                <a href="index.html">About</a>
+                <a href="projects.html">Project directory</a>
+                <a href="links.html">My links</a>
+            </div>
+        </nav>
+    </header>
+    <main id="home">
+        <section class="welcome" aria-labelledby="welcome-title">
+            <h1 id="welcome-title">Projects</h1>
+            <p class="tagline">Things I’ve been making.</p>
+        </section>
+        <div class="news-strip" aria-label="Project news">
+            <strong>From the project desk</strong>
+            <span>Small ideas, useful tools, and experiments from GitHub.</span>
+        </div>
+        <section id="projects" aria-labelledby="projects-title">
+            <div class="projects-heading">
+                <h2 id="projects-title">The project directory</h2>
+                <p>Every public repository, except this website.</p>
+            </div>
+            <div class="project-tools">
+                <span class="project-count" id="project-count" aria-live="polite">Connecting to GitHub…</span>
+                <form class="search-form" id="search-form" role="search">
+                    <label class="visually-hidden" for="project-search">Search projects</label>
+                    <input id="project-search" type="search" placeholder="Search projects" autocomplete="off">
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+            <div class="project-grid" id="project-grid" aria-live="polite" aria-busy="true">
+                <p class="empty-message">Loading public projects from GitHub…</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Projects loaded live from the <a href="https://github.com/demomain14" target="_blank" rel="noopener noreferrer">demomain14 GitHub profile</a>.</p>
+    </footer>
+    <script>
+        const REPOSITORIES_URL = "https://api.github.com/users/demomain14/repos?type=owner&sort=updated&per_page=100&page=";
+        const EXCLUDED_REPOSITORY = "demomain14.github.io";
+        const projectGrid = document.getElementById("project-grid");
+        const projectCount = document.getElementById("project-count");
+        const searchForm = document.getElementById("search-form");
+        const searchInput = document.getElementById("project-search");
+        const colors = [
+            "linear-gradient(135deg, #df477f, #f4a36f)",
+            "linear-gradient(135deg, #445fa8, #8b9bdb)",
+            "linear-gradient(135deg, #438b64, #aec779)",
+            "linear-gradient(135deg, #8357ad, #dc91bb)",
+            "linear-gradient(135deg, #ca7942, #ecc77c)",
+            "linear-gradient(135deg, #368f9c, #7dced0)"
+        ];
+        let projectCards = [];
+
+        function makeTextElement(tagName, className, text) {
+            const element = document.createElement(tagName);
+            if (className) element.className = className;
+            element.textContent = text;
+            return element;
+        }
+
+        function createProjectCard(repo, index) {
+            const card = document.createElement("article");
+            card.className = "project-card";
+            card.dataset.searchText = `${repo.name} ${repo.description || ""} ${repo.language || ""}`.toLowerCase();
+
+            const art = document.createElement("div");
+            art.className = "project-art";
+            art.setAttribute("aria-hidden", "true");
+            art.style.setProperty("--art-bg", colors[index % colors.length]);
+            art.append(makeTextElement("span", "", repo.name));
+
+            const copy = document.createElement("div");
+            copy.className = "project-copy";
+
+            const heading = document.createElement("h3");
+            const titleLink = document.createElement("a");
+            titleLink.href = repo.html_url;
+            titleLink.target = "_blank";
+            titleLink.rel = "noopener noreferrer";
+            titleLink.textContent = repo.name;
+            heading.append(titleLink);
+
+            const description = makeTextElement(
+                "p",
+                "",
+                repo.description || "A public project from Clarion's GitHub."
+            );
+            const meta = document.createElement("div");
+            meta.className = "project-meta";
+            if (repo.language) meta.append(makeTextElement("span", "", repo.language));
+            meta.append(makeTextElement("span", "", `★ ${repo.stargazers_count}`));
+            if (repo.fork) meta.append(makeTextElement("span", "", "Fork"));
+
+            const visitLink = document.createElement("a");
+            visitLink.className = "project-link";
+            visitLink.href = repo.html_url;
+            visitLink.target = "_blank";
+            visitLink.rel = "noopener noreferrer";
+            visitLink.textContent = "Visit project →";
+
+            copy.append(heading, description, meta, visitLink);
+            card.append(art, copy);
+            return card;
+        }
+
+        function updateSearch() {
+            const query = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+            for (const card of projectCards) {
+                const matches = card.dataset.searchText.includes(query);
+                card.hidden = !matches;
+                if (matches) visibleCount += 1;
+            }
+
+            projectCount.textContent = query
+                ? `Showing ${visibleCount} of ${projectCards.length} projects`
+                : `${projectCards.length} public projects`;
+
+            let noResults = projectGrid.querySelector(".no-results");
+            if (visibleCount === 0 && projectCards.length > 0) {
+                if (!noResults) {
+                    noResults = makeTextElement("p", "empty-message no-results", "No projects match that search.");
+                    projectGrid.append(noResults);
+                }
+            } else if (noResults) {
+                noResults.remove();
+            }
+        }
+
+        async function loadProjects() {
+            projectGrid.setAttribute("aria-busy", "true");
+            projectGrid.replaceChildren(makeTextElement("p", "empty-message", "Loading public projects from GitHub…"));
+            projectCount.textContent = "Connecting to GitHub…";
+            const repositories = [];
+
+            try {
+                for (let page = 1; ; page += 1) {
+                    const response = await fetch(`${REPOSITORIES_URL}${page}`, {
+                        headers: { Accept: "application/vnd.github+json" }
+                    });
+                    if (!response.ok) {
+                        throw new Error(`GitHub returned HTTP ${response.status}`);
+                    }
+                    const batch = await response.json();
+                    if (!Array.isArray(batch)) {
+                        throw new Error("GitHub returned an unexpected repository list.");
+                    }
+                    repositories.push(...batch);
+                    if (batch.length < 100) break;
+                }
+
+                const projects = repositories.filter(
+                    (repo) => repo.name.toLowerCase() !== EXCLUDED_REPOSITORY
+                );
+                projectCards = projects.map(createProjectCard);
+                projectGrid.replaceChildren(...projectCards);
+                if (projects.length === 0) {
+                    projectGrid.append(makeTextElement("p", "empty-message", "No public projects found yet."));
+                }
+                updateSearch();
+            } catch (error) {
+                console.error("Could not load GitHub projects:", error);
+                projectCount.textContent = "Projects could not be loaded.";
+                const message = document.createElement("div");
+                message.className = "empty-message";
+                message.append(
+                    makeTextElement("p", "", "GitHub projects couldn’t be loaded. Check your connection and try again."),
+                    Object.assign(document.createElement("button"), {
+                        className: "retry-button",
+                        type: "button",
+                        textContent: "Try again"
+                    })
+                );
+                message.querySelector("button").addEventListener("click", loadProjects);
+                projectGrid.replaceChildren(message);
+            } finally {
+                projectGrid.setAttribute("aria-busy", "false");
+            }
+        }
+
+        searchForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            updateSearch();
+        });
+        searchInput.addEventListener("input", updateSearch);
+        loadProjects();
+    </script>
+</body>
+</html>
