@@ -118,9 +118,9 @@
             letter-spacing: -.035em;
         }
         .welcome .intro { margin: 10px 0 0; color: #686868; }
-        .retro-computers {
+        .welcome-gif {
             display: block;
-            width: min(760px, 100%);
+            width: min(604px, 100%);
             height: auto;
             margin: 12px auto 0;
         }
@@ -281,6 +281,28 @@
             text-align: center;
         }
         .directory a { margin: 0 7px; }
+        .about {
+            margin: 0 0 24px;
+            padding: 20px 24px;
+            border: 1px solid #c3c3c3;
+            background: linear-gradient(#fafafa, #ededed);
+            box-shadow: inset 0 1px #fff, 0 1px 2px #00000012;
+            color: #555;
+        }
+        .about h2 {
+            margin: 0 0 8px;
+            color: #202020;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 26px;
+            font-weight: normal;
+        }
+        .about p { margin: 0; font-size: 14px; line-height: 1.7; }
+        .about ul {
+            margin: 8px 0 0;
+            padding-left: 22px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
         footer {
             padding: 17px 0 26px;
             border-top: 1px solid #c3c3c3;
@@ -347,59 +369,7 @@
             <h1 id="welcome-title">Welcome to clarions website</h1>
             <p class="tagline">A little corner of the internet.</p>
             <p class="intro">Projects, experiments, and things I’ve been making.</p>
-            <svg class="retro-computers" viewBox="0 0 760 194" role="img" aria-labelledby="computer-title computer-desc" xmlns="http://www.w3.org/2000/svg">
-                <title id="computer-title">A row of colorful retro desktop computers</title>
-                <desc id="computer-desc">Five bright computer screens in pink, orange, purple, green, and blue.</desc>
-                <defs>
-                    <linearGradient id="glass" x2="0" y2="1">
-                        <stop stop-color="#fff" stop-opacity=".85"/>
-                        <stop offset=".13" stop-color="#fff" stop-opacity=".16"/>
-                        <stop offset=".82" stop-color="#222" stop-opacity=".1"/>
-                        <stop offset="1" stop-color="#fff" stop-opacity=".75"/>
-                    </linearGradient>
-                    <linearGradient id="shell" x2="0" y2="1">
-                        <stop stop-color="#fff"/>
-                        <stop offset=".68" stop-color="#e7e7e7"/>
-                        <stop offset="1" stop-color="#aaa"/>
-                    </linearGradient>
-                </defs>
-                <ellipse cx="381" cy="177" rx="283" ry="9" fill="#000" opacity=".1"/>
-                <g transform="translate(55 22)">
-                    <path d="M17 128Q0 113 8 68L16 17Q21 0 45 0h91q24 0 29 17l8 51q8 45-9 60l-20 17H37Z" fill="#ee2587"/>
-                    <path d="M27 109Q14 99 21 65l7-42q2-9 17-9h84q15 0 17 9l7 42q7 34-6 44l-20 15H47Z" fill="#bd075e"/>
-                    <path d="M27 109Q14 99 21 65l7-42q2-9 17-9h84q15 0 17 9l7 42q7 34-6 44l-20 15H47Z" fill="url(#glass)"/>
-                    <path d="M63 139h48l13 22H51Z" fill="url(#shell)" stroke="#aaa"/>
-                    <circle cx="126" cy="132" r="3" fill="#fff" opacity=".8"/>
-                </g>
-                <g transform="translate(190 15) scale(1.05)">
-                    <path d="M17 128Q0 113 8 68L16 17Q21 0 45 0h91q24 0 29 17l8 51q8 45-9 60l-20 17H37Z" fill="#f3a322"/>
-                    <path d="M27 109Q14 99 21 65l7-42q2-9 17-9h84q15 0 17 9l7 42q7 34-6 44l-20 15H47Z" fill="#c56c12"/>
-                    <path d="M27 109Q14 99 21 65l7-42q2-9 17-9h84q15 0 17 9l7 42q7 34-6 44l-20 15H47Z" fill="url(#glass)"/>
-                    <path d="M63 139h48l13 22H51Z" fill="url(#shell)" stroke="#aaa"/>
-                    <circle cx="126" cy="132" r="3" fill="#fff" opacity=".8"/>
-                </g>
-                <g transform="translate(330 4) scale(1.12)">
-                    <path d="M17 128Q0 113 8 68L16 17Q21 0 45 0h91q24 0 29 17l8 51q8 45-9 60l-20 17H37Z" fill="#5953c7"/>
-                    <path d="M27 109Q14 99 21 65l7-42q2-9 17-9h84q15 0 17 9l7 42q7 34-6 44l-20 15H47Z" fill="#38329a"/>
-                    <path d="M27 109Q14 99 21 65l7-42q2-9 17-9h84q15 0 17 9l7 42q7 34-6 44l-20 15H47Z" fill="url(#glass)"/>
-                    <path d="M63 139h48l13 22H51Z" fill="url(#shell)" stroke="#aaa"/>
-                    <circle cx="126" cy="132" r="3" fill="#fff" opacity=".8"/>
-                </g>
-                <g transform="translate(475 15) scale(1.05)">
-                    <path d="M17 128Q0 113 8 68L16 17Q21 0 45 0h91q24 0 29 17l8 51q8 45-9 60l-20 17H37Z" fill="#49a755"/>
-                    <path d="M27 109Q14 99 21 65l7-42q2-9 17-9h84q15 0 17 9l7 42q7 34-6 44l-20 15H47Z" fill="#287c38"/>
-                    <path d="M27 109Q14 99 21 65l7-42q2-9 17-9h84q15 0 17 9l7 42q7 34-6 44l-20 15H47Z" fill="url(#glass)"/>
-                    <path d="M63 139h48l13 22H51Z" fill="url(#shell)" stroke="#aaa"/>
-                    <circle cx="126" cy="132" r="3" fill="#fff" opacity=".8"/>
-                </g>
-                <g transform="translate(610 22)">
-                    <path d="M17 128Q0 113 8 68L16 17Q21 0 45 0h91q24 0 29 17l8 51q8 45-9 60l-20 17H37Z" fill="#19a9bd"/>
-                    <path d="M27 109Q14 99 21 65l7-42q2-9 17-9h84q15 0 17 9l7 42q7 34-6 44l-20 15H47Z" fill="#087f95"/>
-                    <path d="M27 109Q14 99 21 65l7-42q2-9 17-9h84q15 0 17 9l7 42q7 34-6 44l-20 15H47Z" fill="url(#glass)"/>
-                    <path d="M63 139h48l13 22H51Z" fill="url(#shell)" stroke="#aaa"/>
-                    <circle cx="126" cy="132" r="3" fill="#fff" opacity=".8"/>
-                </g>
-            </svg>
+            <img class="welcome-gif" src="assets/hatsune-miku-dance.gif" alt="Hatsune Miku dancing">
         </section>
 
         <div class="news-strip" aria-label="Project news">
@@ -425,6 +395,19 @@
             </div>
         </section>
 
+        <section class="about" id="about" aria-labelledby="about-title">
+            <h2 id="about-title">About Clarion</h2>
+            <p>Hi im Clarion, i am a developer, a modder, and just nice person in general some of the things i enjoy are,</p>
+            <ul>
+                <li>Winter and fall and just being cold in general</li>
+                <li>Friends</li>
+                <li>Computers</li>
+                <li>Being funny</li>
+                <li>Raiden metal gear</li>
+                <li>Music</li>
+            </ul>
+        </section>
+
         <nav class="directory" aria-label="Footer links">
             <a href="https://github.com/demomain14" target="_blank" rel="noopener noreferrer">GitHub profile</a> |
             <a href="https://github.com/demomain14?tab=repositories" target="_blank" rel="noopener noreferrer">Repository list</a> |
@@ -432,8 +415,7 @@
         </nav>
     </main>
 
-    <footer id="about">
-        <p>Welcome to clarions website.</p>
+    <footer>
         <p>Projects loaded live from the <a href="https://github.com/demomain14" target="_blank" rel="noopener noreferrer">demomain14 GitHub profile</a>.</p>
     </footer>
 
