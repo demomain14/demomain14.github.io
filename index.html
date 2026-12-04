@@ -1,16 +1,495 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>welcom to bigdawgs website</title>
-    </head>
-    <body>
-        <h1>i like pp</h1>
-        <p>credits:
-        me, my boyfriend lmao
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#7351b8">
+    <title>Welcome to Clarions website</title>
+    <style>
+        /* EDIT HERE: tweak the colors, shadows, and corner shapes to restyle the whole template. */
+        :root {
+            color-scheme: light;
+            --purple: #7653b8;
+            --purple-dark: #54388e;
+            --purple-light: #9c7bd7;
+            --pink: #f7b7d2;
+            --pink-light: #ffe2ed;
+            --pink-deep: #eb86b2;
+            --cream: #fffaf5;
+            --ink: #482e65;
+            --muted: #8d779b;
+            --shadow: 0 7px 0 #d98db3, 0 13px 22px #38215e33, inset 0 2px 0 #fff;
+            --soft-shadow: 0 5px 0 #e9c2d3, 0 10px 18px #38215e24, inset 0 2px 0 #fff;
+        }
 
+        * { box-sizing: border-box; }
 
+        html { scroll-behavior: smooth; }
 
-        
-        </p>
-    </body>
+        body {
+            margin: 0;
+            min-width: 320px;
+            color: var(--ink);
+            background:
+                radial-gradient(ellipse at 12% 18%, #aa8be1 0, transparent 26rem),
+                radial-gradient(ellipse at 88% 73%, #61439f 0, transparent 28rem),
+                var(--purple);
+            font-family: "Trebuchet MS", "Arial Rounded MT Bold", sans-serif;
+            line-height: 1.6;
+        }
+
+        button, a { font: inherit; }
+        a { color: inherit; }
+
+        .page-shell {
+            width: min(1050px, calc(100% - 36px));
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 27px 2px 20px;
+            color: white;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 900;
+            letter-spacing: .02em;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 36px;
+            height: 36px;
+            place-items: center;
+            border: 2px solid #fff9;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #ffd8e9, #ee93bf);
+            box-shadow: 0 4px 0 #593d88, inset 0 2px 0 #fff;
+            color: #804b85;
+            font-size: 1.1rem;
+        }
+
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a {
+            color: #f4eaff;
+            font-size: .91rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: color .18s ease, transform .18s ease;
+        }
+        .nav-links a:hover { color: #ffd5e8; transform: translateY(-2px); }
+
+        .hero {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1.12fr) minmax(280px, .88fr);
+            gap: 34px;
+            align-items: center;
+            overflow: hidden;
+            padding: clamp(26px, 5vw, 58px);
+            border: 3px solid #fff;
+            border-radius: 30px;
+            background:
+                radial-gradient(ellipse at 94% 7%, #fff8 0 2px, transparent 3px) 0 0 / 25px 25px,
+                linear-gradient(145deg, #fff8fa, #ffe8f0 62%, #f9d5e5);
+            box-shadow: 0 12px 0 #4e347f, 0 24px 40px #2b175044, inset 0 2px 0 white;
+        }
+
+        .hero-copy { position: relative; z-index: 1; }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 13px;
+            border: 1px solid #f4bfd5;
+            border-radius: 999px;
+            background: #fff9fb;
+            box-shadow: 0 3px 0 #efc5d8;
+            color: #925b8b;
+            font-size: .78rem;
+            font-weight: 900;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+        }
+        .eyebrow::before { content: "✿"; color: var(--pink-deep); font-size: 1rem; }
+
+        h1 {
+            max-width: 570px;
+            margin: 20px 0 13px;
+            font-size: clamp(2.8rem, 7vw, 5.2rem);
+            font-weight: 900;
+            letter-spacing: -.075em;
+            line-height: .98;
+        }
+        h1 span { color: #d66e9e; }
+
+        .intro {
+            max-width: 480px;
+            margin: 18px 0 26px;
+            color: #765e80;
+            font-size: 1.05rem;
+        }
+
+        .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+        .button {
+            display: inline-flex;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 19px;
+            border: 2px solid white;
+            border-radius: 15px;
+            background: linear-gradient(180deg, #f8b9d3, #ee9fc2);
+            box-shadow: 0 5px 0 #ce7ca6, 0 8px 13px #59345b24, inset 0 2px 0 #fff9;
+            color: #663f73;
+            font-size: .93rem;
+            font-weight: 900;
+            text-decoration: none;
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+        .button:hover { transform: translateY(-2px); }
+        .button:active { transform: translateY(3px); box-shadow: 0 2px 0 #ce7ca6, inset 0 2px 0 #fff9; }
+        .button-secondary {
+            border-color: #efc9db;
+            background: linear-gradient(180deg, #fff, #fff3f8);
+            box-shadow: 0 5px 0 #dfbacd, 0 8px 13px #59345b18, inset 0 2px 0 white;
+        }
+
+        .portrait-wrap { position: relative; width: min(100%, 340px); justify-self: center; }
+        .portrait-frame {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1 / 1.04;
+            border: 8px solid white;
+            border-radius: 47% 47% 35% 35% / 39% 39% 30% 30%;
+            background: linear-gradient(155deg, #f8c5dd, #dcafe8 54%, #9d7bd0);
+            box-shadow: 0 9px 0 #cb83aa, 0 17px 26px #54347730, inset 0 2px 0 white;
+        }
+        .portrait-frame > svg, .portrait-frame > img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-button {
+            position: absolute;
+            right: -7px;
+            bottom: 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 14px;
+            border: 2px solid white;
+            border-radius: 13px;
+            background: linear-gradient(180deg, #fff, #fff0f6);
+            box-shadow: 0 4px 0 #dca9c3, 0 7px 12px #50326630;
+            color: #704776;
+            cursor: pointer;
+            font-size: .8rem;
+            font-weight: 900;
+        }
+        .photo-button:hover { transform: translateY(-2px); }
+        .photo-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+        .photo-input:focus-visible + .photo-button { outline: 3px solid var(--purple-dark); outline-offset: 4px; }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+        .sparkle {
+            position: absolute;
+            z-index: 1;
+            color: #fff;
+            filter: drop-shadow(0 2px 0 #c683ba);
+            font-size: 2rem;
+        }
+        .sparkle-one { top: 4%; right: 3%; transform: rotate(12deg); }
+        .sparkle-two { bottom: 8%; left: -5%; color: #ffe6a9; font-size: 1.7rem; }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 54px 2px 20px;
+            color: white;
+        }
+        .section-heading h2 {
+            margin: 0;
+            font-size: clamp(1.7rem, 4vw, 2.35rem);
+            letter-spacing: -.05em;
+            line-height: 1.1;
+        }
+        .section-heading p { margin: 0 0 3px; color: #eadfff; font-size: .9rem; }
+
+        .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .project-card {
+            overflow: hidden;
+            border: 2px solid white;
+            border-radius: 21px;
+            background: var(--cream);
+            box-shadow: var(--soft-shadow);
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+        .project-card:hover { transform: translateY(-4px); box-shadow: 0 8px 0 #e9c2d3, 0 15px 20px #38215e30, inset 0 2px 0 #fff; }
+        .project-art {
+            display: grid;
+            min-height: 155px;
+            place-items: center;
+            overflow: hidden;
+        }
+        .project-art svg { width: 100%; height: 100%; min-height: 155px; }
+        .art-peach { background: linear-gradient(140deg, #ffd5e3, #f29fc1); }
+        .art-lilac { background: linear-gradient(140deg, #ded0ff, #ac91e0); }
+        .art-butter { background: linear-gradient(140deg, #ffeab4, #ffca8d); }
+        .project-copy { padding: 17px 18px 19px; }
+        .project-copy h3 { margin: 0 0 5px; font-size: 1.05rem; }
+        .project-copy p { margin: 0; color: var(--muted); font-size: .86rem; }
+
+        .note {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 47px 0 22px;
+            padding: 22px 25px;
+            border: 2px solid white;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #fbd3e3, #fff0f5);
+            box-shadow: var(--shadow);
+        }
+        .note p { margin: 0; color: #704b75; font-weight: 800; }
+        .note .button { flex: 0 0 auto; }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 22px 2px 30px;
+            color: #e8dcfa;
+            font-size: .82rem;
+        }
+        footer a { color: white; font-weight: 800; text-decoration-color: #e8a9c7; text-underline-offset: 3px; }
+
+        :focus-visible { outline: 3px solid #f7a9ce; outline-offset: 4px; }
+
+        @media (max-width: 740px) {
+            .hero { grid-template-columns: 1fr; gap: 28px; }
+            .hero-copy { text-align: center; }
+            .hero-copy .intro { margin-right: auto; margin-left: auto; }
+            .hero-copy .actions { justify-content: center; }
+            .portrait-wrap { width: min(72%, 300px); }
+            .project-grid { grid-template-columns: 1fr 1fr; }
+            .project-card:last-child { grid-column: 1 / -1; }
+        }
+
+        @media (max-width: 480px) {
+            .page-shell { width: min(100% - 24px, 1050px); }
+            .topbar { padding-top: 20px; }
+            .nav-links { gap: 13px; }
+            .nav-links a { font-size: .8rem; }
+            .hero { padding: 28px 20px 32px; border-radius: 23px; }
+            .project-grid { grid-template-columns: 1fr; }
+            .project-card:last-child { grid-column: auto; }
+            .section-heading { align-items: start; flex-direction: column; margin-top: 45px; }
+            .note { align-items: start; flex-direction: column; }
+            footer { flex-direction: column; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell" id="home">
+        <header class="topbar">
+            <!-- EDIT HERE: swap the name and little flower mark for your own branding. -->
+            <a class="brand" href="#home" aria-label="Peachy home">
+                <span class="brand-mark" aria-hidden="true">✿</span>
+                <span>peachy.</span>
+            </a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#work">My work</a>
+                <a href="#about">About</a>
+                <a href="#contact">Say hello</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero" id="about" aria-labelledby="hero-title">
+                <div class="hero-copy">
+                    <span class="eyebrow">Designer & daydreamer</span>
+                    <!-- EDIT HERE: replace the example name, intro, and links with your own. -->
+                    <h1 id="hero-title">Hi, I’m <span>Sofia!</span></h1>
+                    <p class="intro">I make friendly little websites and colorful things for people with big ideas. Welcome to my cozy corner of the internet.</p>
+                    <div class="actions">
+                        <a class="button" href="#work">See what I make <span aria-hidden="true">↘</span></a>
+                        <a class="button button-secondary" href="mailto:hello@example.com">Let’s chat <span aria-hidden="true">♡</span></a>
+                    </div>
+                </div>
+
+                <div class="portrait-wrap">
+                    <span class="sparkle sparkle-one" aria-hidden="true">✦</span>
+                    <span class="sparkle sparkle-two" aria-hidden="true">✧</span>
+                    <div class="portrait-frame" id="portrait-frame">
+                        <!-- This cheerful SVG is the starter portrait. Upload your own image with the button. -->
+                        <svg viewBox="0 0 360 380" role="img" aria-label="Illustrated portrait placeholder">
+                            <defs>
+                                <linearGradient id="backdrop" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#f8c6df"/>
+                                    <stop offset="1" stop-color="#a88bd7"/>
+                                </linearGradient>
+                                <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="#fff5c9"/>
+                                    <stop offset="1" stop-color="#f5be8c"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="360" height="380" fill="url(#backdrop)"/>
+                            <circle cx="55" cy="68" r="25" fill="#fff5b4" opacity=".8"/>
+                            <path d="M25 285Q55 258 85 285t60 0 60 0 60 0 70-2v97H25Z" fill="#ffffff30"/>
+                            <path d="M86 361q6-99 94-99t96 99Z" fill="url(#shirt)"/>
+                            <path d="M110 139q-9-74 65-88 79-14 91 70l-6 79q-18 59-78 59-61 0-77-57Z" fill="#65447a"/>
+                            <path d="M129 144q3-65 53-65 55 0 61 63l-8 66q-12 44-53 44-43 0-54-45Z" fill="#f3bf9e"/>
+                            <path d="M119 150q-13-83 54-91 74-10 91 60-37 0-52-43-22 35-90 37Z" fill="#65447a"/>
+                            <path d="M119 141q-28 41-15 80l19 11 8-53Zm126 0q28 41 15 80l-19 11-8-53Z" fill="#65447a"/>
+                            <path d="M145 158q12-9 24 0m35 0q12-9 24 0" fill="none" stroke="#54384f" stroke-linecap="round" stroke-width="5"/>
+                            <circle cx="158" cy="174" r="3" fill="#54384f"/>
+                            <circle cx="216" cy="174" r="3" fill="#54384f"/>
+                            <path d="M176 194q10 8 20 0" fill="none" stroke="#c87982" stroke-linecap="round" stroke-width="4"/>
+                            <ellipse cx="145" cy="192" rx="12" ry="6" fill="#ed9296" opacity=".6"/>
+                            <ellipse cx="229" cy="192" rx="12" ry="6" fill="#ed9296" opacity=".6"/>
+                            <path d="M132 285q48 35 96 0" fill="none" stroke="#fff9" stroke-linecap="round" stroke-width="6"/>
+                            <path d="m88 97 5 12 13 1-10 8 3 12-11-7-11 7 3-12-10-8 13-1Z" fill="#fff4b1"/>
+                            <path d="m279 146 4 9 10 1-8 6 2 10-8-6-9 6 3-10-8-6 10-1Z" fill="#fff4b1"/>
+                        </svg>
+                    </div>
+                    <input class="photo-input" type="file" id="photo-picker" accept="image/*" aria-label="Choose a new profile photo">
+                    <label class="photo-button" for="photo-picker">✿ Change photo</label>
+                    <span class="visually-hidden" id="photo-status" role="status" aria-live="polite"></span>
+                </div>
+            </section>
+
+            <section id="work" aria-labelledby="work-title">
+                <div class="section-heading">
+                    <h2 id="work-title">A few favorite things</h2>
+                    <p>Little projects made with lots of love ♡</p>
+                </div>
+                <div class="project-grid">
+                    <!-- EDIT HERE: duplicate a project card to add a new project; change its title, text, and SVG artwork. -->
+                    <article class="project-card">
+                        <div class="project-art art-peach" aria-hidden="true">
+                            <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="75" y="24" width="172" height="132" rx="15" fill="#fffaf5" stroke="#fff" stroke-width="7"/>
+                                <rect x="86" y="36" width="150" height="21" rx="7" fill="#f8c1d8"/>
+                                <circle cx="101" cy="46" r="3" fill="#d77ca5"/><circle cx="113" cy="46" r="3" fill="#d77ca5"/>
+                                <rect x="99" y="72" width="70" height="68" rx="10" fill="#fbdde9"/>
+                                <circle cx="134" cy="99" r="19" fill="#f4b4d0"/>
+                                <path d="M113 132q20-36 42 0" fill="#d58ab4"/>
+                                <rect x="179" y="75" width="44" height="8" rx="4" fill="#a88bd7"/>
+                                <rect x="179" y="91" width="37" height="6" rx="3" fill="#eac8dc"/>
+                                <rect x="179" y="105" width="42" height="6" rx="3" fill="#eac8dc"/>
+                                <rect x="179" y="119" width="30" height="6" rx="3" fill="#eac8dc"/>
+                                <path d="m53 42 5 12 12 1-9 8 3 12-11-7-10 7 3-12-10-8 13-1Z" fill="#fff3ac"/>
+                                <path d="m269 107 4 9 10 1-8 6 3 10-9-6-8 6 3-10-8-6 10-1Z" fill="#fff"/>
+                            </svg>
+                        </div>
+                        <div class="project-copy">
+                            <h3>Bloom & Co.</h3>
+                            <p>A sunny little shop for local flowers.</p>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-art art-lilac" aria-hidden="true">
+                            <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="104" y="18" width="112" height="145" rx="22" fill="#fffaf5" stroke="#fff" stroke-width="7"/>
+                                <rect x="113" y="31" width="94" height="119" rx="14" fill="#f7e7f2"/>
+                                <rect x="126" y="46" width="68" height="42" rx="12" fill="#bca5e3"/>
+                                <circle cx="160" cy="66" r="13" fill="#ffe1aa"/>
+                                <path d="M139 82q21-24 42 0" fill="#f29fc1"/>
+                                <rect x="127" y="100" width="60" height="7" rx="4" fill="#8e72bb"/>
+                                <rect x="127" y="115" width="48" height="6" rx="3" fill="#d4bddc"/>
+                                <rect x="127" y="128" width="55" height="6" rx="3" fill="#d4bddc"/>
+                                <path d="m71 52 5 12 12 1-9 8 3 12-11-7-10 7 3-12-10-8 13-1Z" fill="#fff3ac"/>
+                                <circle cx="247" cy="54" r="10" fill="#ffd7e8"/>
+                                <circle cx="258" cy="112" r="7" fill="#fff3ac"/>
+                            </svg>
+                        </div>
+                        <div class="project-copy">
+                            <h3>Soft Days</h3>
+                            <p>A pocket-sized app for slower mornings.</p>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-art art-butter" aria-hidden="true">
+                            <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="79" y="34" width="162" height="112" rx="13" fill="#fffaf5" stroke="#fff" stroke-width="7"/>
+                                <rect x="90" y="45" width="140" height="22" rx="7" fill="#f3c59c"/>
+                                <rect x="101" y="79" width="54" height="53" rx="9" fill="#ffe5aa"/>
+                                <path d="M128 89c-10 9-16 17-11 27 3 7 16 9 22 3 7-7 0-19-11-30Z" fill="#f19ab7"/>
+                                <rect x="167" y="83" width="50" height="7" rx="4" fill="#d38aa5"/>
+                                <rect x="167" y="98" width="42" height="6" rx="3" fill="#ead1bc"/>
+                                <rect x="167" y="112" width="49" height="6" rx="3" fill="#ead1bc"/>
+                                <path d="m54 108 5 12 13 1-10 8 3 12-11-7-10 7 3-12-10-8 13-1Z" fill="#fff"/>
+                                <circle cx="270" cy="58" r="11" fill="#fff3ac"/>
+                            </svg>
+                        </div>
+                        <div class="project-copy">
+                            <h3>Sunday Notes</h3>
+                            <p>Branding for a very good paper shop.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="note" id="contact" aria-label="Get in touch">
+                <p>Have a sweet idea? I’d love to hear all about it ✿</p>
+                <a class="button" href="mailto:hello@example.com">Send me a note <span aria-hidden="true">♡</span></a>
+            </section>
+        </main>
+
+        <footer>
+            <span>Made with a little extra sparkle <span aria-hidden="true">✦</span></span>
+            <span>© <span id="year"></span> Sofia — <a href="mailto:hello@example.com">say hello</a></span>
+        </footer>
+    </div>
+
+    <script>
+        // EDIT HERE: update the matching names, email address, and project details above.
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        const photoPicker = document.getElementById("photo-picker");
+        const portraitFrame = document.getElementById("portrait-frame");
+        const photoStatus = document.getElementById("photo-status");
+        let currentPhotoUrl;
+
+        photoPicker.addEventListener("change", () => {
+            const file = photoPicker.files && photoPicker.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+                photoPicker.value = "";
+                photoStatus.textContent = "That file is not an image. Please choose an image file.";
+                return;
+            }
+
+            if (currentPhotoUrl) URL.revokeObjectURL(currentPhotoUrl);
+            currentPhotoUrl = URL.createObjectURL(file);
+
+            const photo = document.createElement("img");
+            photo.src = currentPhotoUrl;
+            photo.alt = "Your uploaded profile photo";
+            portraitFrame.replaceChildren(photo);
+            photoStatus.textContent = "Profile photo updated.";
+        });
+    </script>
+</body>
 </html>
