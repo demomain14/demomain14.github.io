@@ -69,7 +69,7 @@
         .tab-list a:hover, .tab-list a[aria-current="page"] {
             background: linear-gradient(#fff, #f8f8f8 65%, #e4e4e4);
         }
-        .tab-list .home-tab { min-width: 86px; color: #bd3528; font-size: 22px; }
+        .tab-list .home-tab { min-width: 86px; color: #bd3528; font-size: 17px; }
         .secondary-nav {
             border-top: 1px solid #fafafa;
             background: linear-gradient(#d5d5d5, #ededed 48%, #c4c4c4);
