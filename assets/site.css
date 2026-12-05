@@ -90,10 +90,11 @@
         }
         .secondary-nav .nav-wrap {
             display: flex;
+            flex-wrap: wrap;
             min-height: 34px;
             align-items: center;
             gap: 26px;
-            overflow-x: auto;
+            overflow-x: visible;
         }
         .secondary-nav a {
             flex: 0 0 auto;
@@ -365,7 +366,7 @@
         @media (max-width: 480px) {
             .nav-wrap, main, footer { width: calc(100% - 22px); }
             .primary-nav { min-height: 55px; padding-top: 8px; }
-            .tab-list a { min-height: 45px; font-size: 12px; }
+            .tab-list a { min-width: 0; min-height: 45px; font-size: 12px; }
             .tab-list a[aria-current="page"] { width: max-content; }
             .tab-list .home-tab { font-size: 18px; }
             .secondary-nav .nav-wrap { min-height: 32px; gap: 17px; }
