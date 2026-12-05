@@ -50,7 +50,7 @@
         }
         .tab-list a {
             display: flex;
-            min-width: 134px;
+            min-width: 86px;
             min-height: 51px;
             align-items: center;
             justify-content: center;
@@ -69,8 +69,8 @@
         .tab-list a:hover, .tab-list a[aria-current="page"] {
             background: linear-gradient(#fff, #f8f8f8 65%, #e4e4e4);
         }
-        .tab-list a[aria-current="page"] { color: #bd3528; }
-        .tab-list .home-tab { min-width: 86px; font-size: 17px; }
+        .tab-list a[aria-current="page"] { min-width: 134px; color: #bd3528; }
+        .tab-list .home-tab { font-size: 17px; }
         .secondary-nav {
             border-top: 1px solid #fafafa;
             background: linear-gradient(#d5d5d5, #ededed 48%, #c4c4c4);
@@ -312,7 +312,7 @@
         @media (max-width: 720px) {
             .tab-list { width: 100%; }
             .tab-list li { flex: 1; }
-            .tab-list a { min-width: 0; padding: 8px 9px; font-size: 14px; }
+            .tab-list a { min-width: 86px; padding: 8px 9px; font-size: 14px; }
             .tab-list .home-tab { flex: 0 0 62px; }
             .secondary-nav .nav-wrap { gap: 20px; }
             .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
