@@ -27,7 +27,7 @@
     <main id="home">
         <section class="welcome" aria-labelledby="welcome-title">
             <h1 id="welcome-title">Welcome to clarions website</h1>
-            <p class="tagline">A little corner of the internet.</p>
+            <p class="tagline" id="tagline">“Your time is limited, so don’t waste it living someone else’s life.” — Steve Jobs</p>
             <p class="intro">Projects, experiments, and things I’ve been making.</p>
             <img class="welcome-gif" src="assets/hatsune-miku-dance.gif" alt="Hatsune Miku dancing">
         </section>
@@ -47,5 +47,15 @@
     <footer>
         <p>Made by Clarion.</p>
     </footer>
+    <script>
+        const quotes = [
+            "“Your time is limited, so don’t waste it living someone else’s life.” — Steve Jobs",
+            "“Shoot for the stars, so if you fall you land on a cloud.” — Kanye West.",
+            "“The human body is supposed to be 70 percent water. I consider myself 70 percent film.” — Hideo Kojima.",
+            "“I’ve always tried to stay clear of being labeled, putting a label on what type of music that I make.” — Chino Moreno."
+        ];
+        const quote = quotes[Math.floor(Math.random() * quotes.length)];
+        document.getElementById("tagline").textContent = quote;
+    </script>
 </body>
 </html>

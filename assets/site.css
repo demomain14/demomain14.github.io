@@ -108,8 +108,8 @@
             margin: 0;
             color: #666;
             font-family: Georgia, "Times New Roman", serif;
-            font-size: clamp(21px, 3.2vw, 35px);
-            letter-spacing: -.035em;
+            font-size: clamp(17px, 2.1vw, 24px);
+            letter-spacing: -.02em;
         }
         .welcome .intro { margin: 10px 0 0; color: #686868; }
         .welcome-gif {
