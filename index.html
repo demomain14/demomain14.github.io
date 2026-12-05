@@ -52,10 +52,22 @@
             "“Your time is limited, so don’t waste it living someone else’s life.” — Steve Jobs",
             "“Shoot for the stars, so if you fall you land on a cloud.” — Kanye West.",
             "“The human body is supposed to be 70 percent water. I consider myself 70 percent film.” — Hideo Kojima.",
-            "“I’ve always tried to stay clear of being labeled, putting a label on what type of music that I make.” — Chino Moreno."
+            "“I’ve always tried to stay clear of being labeled, putting a label on what type of music that I make.” — Chino Moreno.",
+            "“Your most unhappy customers are your greatest source of learning.” — Bill Gates",
+            "“The only true sign of success in life is being able to do for a living that which makes you happy.” — \"Weird Al\" Yankovic.",
+            "“All things must pass.” — George Harrison."
         ];
-        const quote = quotes[Math.floor(Math.random() * quotes.length)];
-        document.getElementById("tagline").textContent = quote;
+        const tagline = document.getElementById("tagline");
+        let quoteIndex = 0;
+
+        window.setInterval(() => {
+            tagline.style.opacity = "0";
+            window.setTimeout(() => {
+                quoteIndex = (quoteIndex + 1) % quotes.length;
+                tagline.textContent = quotes[quoteIndex];
+                tagline.style.opacity = "1";
+            }, 500);
+        }, 5000);
     </script>
 </body>
 </html>

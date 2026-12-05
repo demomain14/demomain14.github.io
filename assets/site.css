@@ -110,6 +110,8 @@
             font-family: Georgia, "Times New Roman", serif;
             font-size: clamp(17px, 2.1vw, 24px);
             letter-spacing: -.02em;
+            opacity: 1;
+            transition: opacity .5s ease;
         }
         .welcome .intro { margin: 10px 0 0; color: #686868; }
         .welcome-gif {
@@ -335,4 +337,5 @@
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; }
+            .welcome .tagline { transition: none; }
         }
